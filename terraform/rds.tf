@@ -1,3 +1,12 @@
+# ──────────────────────────────────────────────
+# RDS MySQL Instance
+# ──────────────────────────────────────────────
+# Primary database for the payments service.
+# - Multi-AZ enabled in production for failover
+# - Automated backups retained for 7 days
+# - Storage auto-scaling up to 500 GB
+# - Deletion protection enabled in production
+# ──────────────────────────────────────────────
 resource "aws_db_subnet_group" "main" {
   name       = "${var.project}-${var.environment}"
   subnet_ids = module.vpc.private_subnets
