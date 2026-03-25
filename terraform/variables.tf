@@ -68,3 +68,14 @@ variable "ecs_task_memory" {
   type        = number
   default     = 2048
 }
+
+variable "acme_partner_account_id" {
+  description = "AWS account ID for the Acme Analytics partner"
+  type        = string
+}
+
+variable "acme_external_id" {
+  description = "External ID for Acme cross-account role assumption"
+  type        = string
+  sensitive   = true
+}
