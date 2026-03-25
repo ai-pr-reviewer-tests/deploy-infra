@@ -1,3 +1,13 @@
+# ──────────────────────────────────────────────
+# Terraform Configuration
+# ──────────────────────────────────────────────
+# State is stored in S3 with DynamoDB locking to prevent
+# concurrent modifications. The state bucket is managed
+# separately via the bootstrap/ directory.
+#
+# Provider pinned to AWS ~> 5.0 for stability.
+# See UPGRADING.md before bumping major versions.
+# ──────────────────────────────────────────────
 terraform {
   required_version = ">= 1.5.0"
 
@@ -32,6 +42,11 @@ provider "aws" {
 # ──────────────────────────────────────────────
 # VPC
 # ──────────────────────────────────────────────
+# Uses the community VPC module to create a standard
+# three-AZ layout with public and private subnets.
+# NAT gateway is single in staging (cost savings) and
+# one-per-AZ in production (high availability).
+# ──────────────────────────────────────────────
 module "vpc" {
   source  = "terraform-aws-modules/vpc/aws"
   version = "5.1.2"
@@ -55,6 +70,10 @@ module "vpc" {
 
 # ──────────────────────────────────────────────
 # Security Groups
+# ──────────────────────────────────────────────
+# ECS tasks only accept traffic from the ALB.
+# ALB accepts HTTPS (443) from the public internet.
+# RDS only accepts connections from ECS tasks.
 # ──────────────────────────────────────────────
 resource "aws_security_group" "ecs_tasks" {
   name_prefix = "${var.project}-ecs-tasks-"
