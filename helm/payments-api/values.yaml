@@ -1,0 +1,49 @@
+replicaCount: 2
+
+image:
+  repository: 222222222.dkr.ecr.us-east-1.amazonaws.com/payments-api
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  className: alb
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:222222222:certificate/abc-123
+  hosts:
+    - host: api.payments.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  limits:
+    cpu: "1"
+    memory: 2Gi
+  requests:
+    cpu: 500m
+    memory: 1Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+env:
+  DB_HOST: payments-api-production.cluster-xxx.us-east-1.rds.amazonaws.com
+  DB_PORT: "3306"
+  DB_NAME: payments
+  LOG_LEVEL: info
+
+secrets:
+  DB_PASSWORD:
+    secretName: payments-db-credentials
+    key: password

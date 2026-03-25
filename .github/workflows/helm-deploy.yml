@@ -1,0 +1,36 @@
+name: Helm Deploy
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'helm/**'
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy-staging:
+    name: Deploy to Staging
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::111111111:role/github-actions-helm
+          aws-region: us-east-1
+
+      - name: Update kubeconfig
+        run: aws eks update-kubeconfig --name payments-api-staging --region us-east-1
+
+      - name: Helm upgrade
+        run: |
+          helm upgrade --install payments-api ./helm/payments-api \
+            -f helm/payments-api/values.yaml \
+            -f helm/payments-api/values-staging.yaml \
+            --namespace payments --create-namespace \
+            --wait --timeout 5m

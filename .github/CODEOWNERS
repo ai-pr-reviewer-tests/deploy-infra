@@ -1,0 +1,11 @@
+# Infrastructure team owns all Terraform
+/terraform/ @platform-team
+
+# Platform team owns Helm charts
+/helm/ @platform-team
+
+# CI/CD pipelines require SRE review
+/.github/workflows/ @sre-team @platform-team
+
+# Scripts
+/scripts/ @platform-team
