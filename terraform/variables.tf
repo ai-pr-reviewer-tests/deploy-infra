@@ -60,11 +60,11 @@ variable "db_name" {
 variable "ecs_task_cpu" {
   description = "ECS task CPU units"
   type        = number
-  default     = 1024
+  default     = 512
 }
 
 variable "ecs_task_memory" {
   description = "ECS task memory in MiB"
   type        = number
-  default     = 2048
+  default     = 512
 }
