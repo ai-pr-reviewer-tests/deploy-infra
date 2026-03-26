@@ -17,3 +17,13 @@ output "s3_bucket_name" {
   description = "S3 data bucket name"
   value       = aws_s3_bucket.data.id
 }
+
+output "rds_replica_endpoint" {
+  description = "RDS read replica endpoint"
+  value       = aws_db_instance.read_replica.endpoint
+}
+
+output "rds_replica_dns" {
+  description = "Internal DNS name for the read replica"
+  value       = aws_route53_record.read_replica.fqdn
+}
