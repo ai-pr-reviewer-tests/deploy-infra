@@ -17,3 +17,13 @@ output "s3_bucket_name" {
   description = "S3 data bucket name"
   value       = aws_s3_bucket.data.id
 }
+
+output "alb_dns_name" {
+  description = "ALB DNS name"
+  value       = aws_lb.api.dns_name
+}
+
+output "alarm_sns_topic_arn" {
+  description = "SNS topic ARN for alarm notifications"
+  value       = aws_sns_topic.alarm_notifications.arn
+}
