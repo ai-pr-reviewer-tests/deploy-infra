@@ -35,6 +35,8 @@ resource "aws_ecs_task_definition" "api" {
         { name = "DB_HOST", value = aws_db_instance.main.address },
         { name = "DB_PORT", value = "3306" },
         { name = "DB_NAME", value = var.db_name },
+        { name = "DB_REPLICA_HOST", value = aws_db_instance.read_replica.address },
+        { name = "DB_REPLICA_PORT", value = "3306" },
         { name = "ENV", value = var.environment },
       ]
 
